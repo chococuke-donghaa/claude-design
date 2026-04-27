@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Chips & Badges</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#F3F5F7; font-family:Pretendard, sans-serif; color:#1E1E23; }
+  .grid { display:flex; flex-direction:column; gap:16px; }
+  .card { background:#fff; border:1px solid #EDEFF2; border-radius:12px; padding:20px; }
+  .group-h { font-size:12px; font-weight:700; color:#1E1E23; letter-spacing:-0.01em; margin-bottom:4px; }
+  .group-sub { font-size:11px; color:#767678; margin-bottom:14px; }
+  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 0; }
+  .row + .row { border-top:1px dashed #EDEFF2; }
+  .lbl { width:124px; font-size:11px; color:#767678; flex-shrink:0; }
+
+  /* ---------- Chips · Figma /11_Lib_Chips ----------
+     Medium 34h · padding 7/12/6/14 · 15/21 · radius:full
+     Small  32h · 13/19                                   */
+  .chip { display:inline-flex; align-items:center; gap:6px; font-family:Pretendard, "Apple SD Gothic Neo", sans-serif; letter-spacing:-0.02em; border-radius:999px; cursor:pointer; box-sizing:border-box; white-space:nowrap; background:#fff; }
+  .chip.md  { height:34px; padding:7px 14px 6px 14px; font-size:15px; line-height:21px; }
+  .chip.sm  { height:32px; padding:6px 12px;          font-size:13px; line-height:19px; }
+  .chip .caret { width:12px; height:12px; flex-shrink:0; }
+
+  /* Stroke / dropdown states (per Figma reference) */
+  .chip.s-default  { background:#fff; color:#1E1E23; border:1px solid #DCDEE0; font-weight:500; }                            /* gray hairline · gray chevron */
+  .chip.s-open     { background:#fff; color:#009E3F; border:1px solid #009E3F; font-weight:700; }                            /* green-600 outline · open (chevron up) */
+  .chip.s-active   { background:#fff; color:#009E3F; border:1px solid #DCDEE0; font-weight:700; }                            /* gray hairline · green-600 text+chevron */
+  .chip.s-disabled { background:#fff; color:#BBBBBD; border:1px solid #EDEFF2; font-weight:500; cursor:not-allowed; }
+
+  /* Solid / fill states (selected) */
+  .chip.f-dark   { background:#24282C; color:#fff; border:1px solid #24282C; font-weight:700; }
+  .chip.f-brand  { background:#00DE5A; color:#1E1E23; border:1px solid #00DE5A; font-weight:700; }
+  .chip.f-soft   { background:#DEFAE4; color:#009E3F; border:1px solid #DEFAE4; font-weight:700; }
+  .chip.f-mute   { background:#F6F8FA; color:#767678; border:1px solid transparent; font-weight:500; }
+
+  /* ---------- Badges · BadgeBox + BadgeCapsule ----------
+     5 variants × 2 shapes per Figma: fill / soft / stroke / gray-fill / gray-stroke */
+  .badge { display:inline-flex; align-items:center; justify-content:center; padding:4px 10px; font-size:13px; font-weight:700; line-height:18px; letter-spacing:-0.02em; box-sizing:border-box; min-height:26px; }
+  .badge.box      { border-radius:4px; }
+  .badge.capsule  { border-radius:999px; padding:4px 12px; }
+
+  .b-fill    { background:#009E3F; color:#fff; }                               /* solid green-600 */
+  .b-soft    { background:#DEFAE4; color:#009E3F; }                            /* soft on green-200 */
+  .b-stroke  { background:#fff;    color:#009E3F; border:1px solid #009E3F; }  /* outlined · 1px */
+  .b-gfill   { background:#F3F5F7; color:#1E1E23; }                            /* gray fill */
+  .b-gstroke { background:#fff;    color:#767678; border:1px solid #DCDEE0; }  /* gray stroke */
+
+  /* Tiny status badges (legacy / accents) */
+  .tinybadges { display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:6px; }
+  .tb { display:inline-flex; align-items:center; padding:3px 8px; font-size:11px; font-weight:700; border-radius:4px; line-height:1.2; letter-spacing:-0.01em; }
+  .tb-npay { background:#00DE5A; color:#1E1E23; }
+  .tb-naver{ background:#03C75A; color:#fff; }
+  .tb-new  { background:#F73631; color:#fff; }
+  .tb-warn { background:#FFEAEB; color:#F73631; }
+  .tb-beta { background:#1E1E23; color:#fff; }
+
+  .note { font-size:11px; color:#767678; line-height:1.55; padding:12px 14px; background:#fff; border:1px solid #EDEFF2; border-radius:8px; }
+  .note b { color:#1E1E23; }
+  .note code { font-family:ui-monospace, monospace; font-size:11px; color:#1E1E23; background:#F6F8FA; padding:1px 6px; border-radius:4px; }
+</style></head>
+<body>
+<div class="grid">
+
+  <!-- Dropdown chips · Figma reference 4-state set -->
+  <div class="card">
+    <div class="group-h">Chip · Dropdown / Stroke (4 state)</div>
+    <div class="group-sub">Default → Open → Active(selected) → Disabled · stroke 1px · active/open color = green-600 <code>#009E3F</code></div>
+    <div class="row"><div class="lbl">Medium · 34h</div>
+      <span class="chip s-default md">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 4.75L6 7.75L9 4.75" stroke="#1E1E23" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="chip s-open md">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 7.25L6 4.25L9 7.25" stroke="#009E3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="chip s-active md">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 4.75L6 7.75L9 4.75" stroke="#009E3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="chip s-disabled md">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 4.75L6 7.75L9 4.75" stroke="#BBBBBD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+    <div class="row"><div class="lbl">Small · 32h</div>
+      <span class="chip s-default sm">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 4.75L6 7.75L9 4.75" stroke="#1E1E23" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="chip s-open sm">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 7.25L6 4.25L9 7.25" stroke="#009E3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="chip s-active sm">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 4.75L6 7.75L9 4.75" stroke="#009E3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="chip s-disabled sm">선택
+        <svg class="caret" viewBox="0 0 12 12" fill="none"><path d="M3 4.75L6 7.75L9 4.75" stroke="#BBBBBD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- Solid / filter chips -->
+  <div class="card">
+    <div class="group-h">Chip · Filter / Selected (solid fill)</div>
+    <div class="group-sub">필터·카테고리 선택 상태 — dark / brand / soft / muted</div>
+    <div class="row"><div class="lbl">Medium · 34h</div>
+      <span class="chip f-dark md">전체</span>
+      <span class="chip f-brand md">브랜드 강조</span>
+      <span class="chip f-soft md">참여중</span>
+      <span class="chip f-mute md">읽음</span>
+    </div>
+    <div class="row"><div class="lbl">Small · 32h</div>
+      <span class="chip f-dark sm">전체</span>
+      <span class="chip f-brand sm">브랜드</span>
+      <span class="chip f-soft sm">참여중</span>
+      <span class="chip f-mute sm">읽음</span>
+    </div>
+  </div>
+
+  <!-- Badges — Box (4px) -->
+  <div class="card">
+    <div class="group-h">BadgeBox · radius 4 (네모형)</div>
+    <div class="group-sub">상태/카테고리 라벨 — fill / soft / stroke / gray fill / gray stroke</div>
+    <div class="row"><div class="lbl">Variants</div>
+      <span class="badge box b-fill">오늘</span>
+      <span class="badge box b-soft">오늘</span>
+      <span class="badge box b-stroke">D-5</span>
+      <span class="badge box b-gfill">교통</span>
+      <span class="badge box b-gstroke">옵션</span>
+    </div>
+  </div>
+
+  <!-- Badges — Capsule (full radius) -->
+  <div class="card">
+    <div class="group-h">BadgeCapsule · radius full (타원형)</div>
+    <div class="group-sub">진행중·상태 표시 등 부드러운 톤이 필요할 때 — 동일 5 variants</div>
+    <div class="row"><div class="lbl">Variants</div>
+      <span class="badge capsule b-fill">진행중</span>
+      <span class="badge capsule b-soft">진행중</span>
+      <span class="badge capsule b-stroke">진행중</span>
+      <span class="badge capsule b-gfill">진행중</span>
+      <span class="badge capsule b-gstroke">진행중</span>
+    </div>
+  </div>
+
+  <!-- Tiny accent badges -->
+  <div class="card">
+    <div class="group-h">Tiny accent badges · 22h / 11pt</div>
+    <div class="group-sub">결제 수단/플랫폼/경고 라벨 등</div>
+    <div class="tinybadges">
+      <span class="tb tb-npay">Npay</span>
+      <span class="tb tb-naver">NAVER</span>
+      <span class="tb tb-new">N</span>
+      <span class="tb tb-warn">한도초과</span>
+      <span class="tb tb-beta">BETA</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Chips</b> · 사이즈는 <code>Medium 34h · 15/21</code> <code>Small 32h · 13/19</code>, radius full. Stroke dropdown 은 4 상태 (default · open · active · disabled), active/open 시 <b>npay-green #00CD60</b> 으로 통일 — 텍스트·border·chevron 모두 같은 색.<br>
+    <b>Badges</b> · BadgeBox(4px) 와 BadgeCapsule(full) 두 형상 × 5 variants(fill / soft / stroke / gray fill / gray stroke). green 계열 색상은 모두 <b>green-600 <code>#009E3F</code></b> 로 통일, stroke 두께는 1px.
+  </div>
+</div>
+</body></html>

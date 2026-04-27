@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Colors — Semantic text</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:#fff; font-family:Pretendard, sans-serif; }
+  .row { display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid #EDEFF2; }
+  .row:last-child { border-bottom:0; }
+  .swatch { width:28px; height:28px; border-radius:6px; flex-shrink:0; border:1px solid #EDEFF2; }
+  .name { font-size:12px; font-weight:500; color:#1E1E23; flex:1; }
+  .hex { font-size:11px; color:#767678; font-family:ui-monospace, monospace; }
+  .sample { font-size:14px; flex:1; text-align:right; }
+</style></head>
+<body>
+  <div class="row"><div class="swatch" style="background:#1E1E23"></div><div class="name">text/primary</div><div class="hex">#1E1E23</div><div class="sample" style="color:#1E1E23">송금하기</div></div>
+  <div class="row"><div class="swatch" style="background:#767678"></div><div class="name">text/secondary</div><div class="hex">#767678</div><div class="sample" style="color:#767678">3분 전</div></div>
+  <div class="row"><div class="swatch" style="background:#AAAAAC"></div><div class="name">text/tertiary</div><div class="hex">#AAAAAC</div><div class="sample" style="color:#AAAAAC">선택사항</div></div>
+  <div class="row"><div class="swatch" style="background:#BBBBBD"></div><div class="name">text/disabled</div><div class="hex">#BBBBBD</div><div class="sample" style="color:#BBBBBD">사용 불가</div></div>
+  <div class="row"><div class="swatch" style="background:#09AB49"></div><div class="name">text/brand</div><div class="hex">#09AB49</div><div class="sample" style="color:#09AB49">+12,000원</div></div>
+  <div class="row"><div class="swatch" style="background:#F73631"></div><div class="name">text/danger</div><div class="hex">#F73631</div><div class="sample" style="color:#F73631">결제 실패</div></div>
+  <div class="row"><div class="swatch" style="background:#007EFF"></div><div class="name">text/link</div><div class="hex">#007EFF</div><div class="sample" style="color:#007EFF">자세히 보기</div></div>
+</body></html>

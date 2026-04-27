@@ -1,0 +1,30 @@
+<svg width="393" height="84" viewBox="0 0 393 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="393" height="84" fill="white"></rect>
+<rect y="50" width="393" height="34" fill="white"></rect>
+<rect x="125" y="70" width="143" height="5" rx="2.5" fill="black"></rect>
+<rect x="12" y="10" width="30" height="30" fill="white"></rect>
+<rect x="17" y="15" width="20" height="20" rx="1" stroke="#35393D" stroke-width="1.2"></rect>
+<path d="M23 29V21L31 29V21" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="68.5" y="10" width="30" height="30" fill="white"></rect>
+<path d="M83.5 17L76.2071 24.2929C75.8166 24.6834 75.8166 25.3166 76.2071 25.7071L83.5 33" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M76.5 25H92" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="125" y="10" width="30" height="30" fill="white"></rect>
+<path d="M140.5 33L147.793 25.7071C148.183 25.3166 148.183 24.6834 147.793 24.2929L140.5 17" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M147.5 25L132 25" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="181.5" y="10" width="30" height="30" fill="white"></rect>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M196.5 40C204.784 40 211.5 33.2843 211.5 25C211.5 16.7157 204.784 10 196.5 10C188.216 10 181.5 16.7157 181.5 25C181.5 33.2843 188.216 40 196.5 40ZM196.5 30C199.261 30 201.5 27.7614 201.5 25C201.5 22.2386 199.261 20 196.5 20C193.739 20 191.5 22.2386 191.5 25C191.5 27.7614 193.739 30 196.5 30Z" fill="url(#paint0_linear_15492_11019)"></path>
+<rect x="238" y="10" width="30" height="30" fill="white"></rect>
+<path d="M262 22.5C262 22.1 260.333 19.6834 259.5 18.775C257.862 17.0649 255.555 16 253 16C248.029 16 244 20.0294 244 25C244 29.9706 248.029 34 253 34C257.103 34 260.565 31.2543 261.648 27.5M262 22.5H256.5M262 22.5V16.5" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="294.5" y="10" width="30" height="30" fill="white"></rect>
+<path d="M306.5 28C302.9 28 300.333 29.5 299.5 30.5C299.796 26.6565 302.295 24.2152 304.453 22.9339C305.739 22.1706 307.26 22 308.756 22H311.5V16L319.5 24.5L311.5 33V28H306.5Z" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="351" y="10" width="30" height="30" fill="white"></rect>
+<path d="M356 22H376.5" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M356 29H376.5" stroke="#35393D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M0.522606 0.5H392.477" stroke="#E5E5E5" stroke-width="0.5" stroke-linecap="square"></path>
+<defs>
+<linearGradient id="paint0_linear_15492_11019" x1="188" y1="13" x2="206.5" y2="36" gradientUnits="userSpaceOnUse">
+<stop offset="0.48307" stop-color="#6BE77D"></stop>
+<stop offset="1" stop-color="#62CEDA"></stop>
+</linearGradient>
+</defs>
+</svg>

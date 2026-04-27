@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Colors — Status</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:#fff; font-family:Pretendard, sans-serif; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+  .chip { height:64px; border-radius:6px; }
+  .name { font-size:11px; font-weight:500; color:#1E1E23; margin-top:8px; }
+  .hex { font-size:10px; color:#767678; margin-top:3px; }
+  .lbl { font-size:11px; color:#767678; margin-top:1px; }
+</style></head>
+<body>
+<div class="grid">
+  <div><div class="chip" style="background:#09AB49"></div><div class="name">status/success</div><div class="hex">#09AB49</div><div class="lbl">완료·성공</div></div>
+  <div><div class="chip" style="background:#F73631"></div><div class="name">status/danger</div><div class="hex">#F73631</div><div class="lbl">에러·실패</div></div>
+  <div><div class="chip" style="background:#F73631"></div><div class="name">status/warning</div><div class="hex">#F73631</div><div class="lbl">주의·경고 (= danger)</div></div>
+  <div><div class="chip" style="background:#007EFF"></div><div class="name">status/info</div><div class="hex">#007EFF</div><div class="lbl">정보·링크</div></div>
+</div>
+</body></html>

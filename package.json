@@ -1,0 +1,11 @@
+{
+  "name": "varify",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Naver Pay design system prototype — local edit + rebuild workflow",
+  "scripts": {
+    "serve": "npx --yes http-server . -p 8080 -c-1 -o /ui_kits/npay_mobile/",
+    "build": "node build-share.js",
+    "view": "open 'share/Naver Pay - Mobile Prototype.html'"
+  }
+}

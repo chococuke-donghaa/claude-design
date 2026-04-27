@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Brand — Logos</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:#fff; font-family:Pretendard, sans-serif; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .row.three { grid-template-columns:repeat(3, 1fr); }
+  .card {
+    border:1px solid #EDEFF2;
+    border-radius:8px;
+    padding:20px 12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    min-height:100px;
+    justify-content:center;
+  }
+  .on-brand { background:#00DE5A; border-color:#00DE5A; }
+  .on-naver { background:#03C75A; border-color:#03C75A; }
+  .on-dark  { background:#1E1E23; border-color:#1E1E23; }
+  .name { font-size:10px; color:#767678; font-family:ui-monospace, monospace; text-align:center; line-height:1.4; }
+  .name.inv { color:rgba(255,255,255,0.85); }
+  .section-label { font-size:11px; color:#767678; margin:18px 2px 8px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; }
+  .section-label:first-child { margin-top:0; }
+  img { display:block; height:auto; }
+  .sub { font-size:10px; color:#767678; text-align:center; line-height:1.45; }
+  .sub.inv { color:rgba(255,255,255,0.78); }
+</style></head>
+<body>
+
+<div class="section-label">Npay 로고</div>
+<div class="row three">
+  <div class="card">
+    <img src="../assets/IcNewNpayLogo.svg" alt="Npay" style="height:24px">
+    <div class="name">IcNewNpayLogo<br><span class="sub">on white</span></div>
+  </div>
+  <div class="card on-brand">
+    <img src="../assets/IcNewNpayLogo-brand.svg" alt="Npay" style="height:24px">
+    <div class="name inv">IcNewNpayLogo-brand<br><span class="sub inv">on #00DE5A</span></div>
+  </div>
+  <div class="card on-dark">
+    <img src="../assets/IcNewNpayLogo-brand.svg" alt="Npay" style="height:24px">
+    <div class="name inv">IcNewNpayLogo-brand<br><span class="sub inv">on #1E1E23</span></div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <img src="../assets/IcNewNpayN.svg" alt="N" style="height:32px">
+    <div class="name">IcNewNpayN</div>
+  </div>
+  <div class="card">
+    <img src="../assets/IcNewNpayPay.svg" alt="Pay" style="height:20px">
+    <div class="name">IcNewNpayPay</div>
+  </div>
+</div>
+
+<div class="section-label">Naver Financial 로고</div>
+<div class="row three">
+  <!-- Gray (#AAAAAC) on white only -->
+  <div class="card">
+    <img src="../assets/IcNFLogo.svg" alt="Naver Financial" style="height:22px">
+    <div class="name">IcNFLogo<br><span class="sub">gray · on white</span></div>
+  </div>
+  <!-- White on naver-green -->
+  <div class="card on-naver">
+    <img src="../assets/IcNFLogo-white.svg" alt="Naver Financial" style="height:22px">
+    <div class="name inv">IcNFLogo-white<br><span class="sub inv">white · on #03C75A</span></div>
+  </div>
+  <!-- White on dark -->
+  <div class="card on-dark">
+    <img src="../assets/IcNFLogo-white.svg" alt="Naver Financial" style="height:22px">
+    <div class="name inv">IcNFLogo-white<br><span class="sub inv">white · on #1E1E23</span></div>
+  </div>
+</div>
+
+<div style="margin-top:16px; padding:12px 14px; background:#F6F8FA; border:1px solid #EDEFF2; border-radius:8px; font-size:12px; color:#767678; line-height:1.6;">
+  <b style="color:#1E1E23">규칙</b> · Naver Financial 로고는 <b style="color:#1E1E23">흰색 배경</b>에서는 <b style="color:#1E1E23">회색 (#AAAAAC)</b>으로,
+  <b style="color:#1E1E23">색상 배경</b>(naver-green, npay-green, 다크 등)에서는 <b style="color:#1E1E23">흰색</b>으로 사용해요. 회색 로고를 색상 위에 올리지 않아요.
+</div>
+
+</body></html>

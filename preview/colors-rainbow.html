@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Colors — Rainbow</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#F3F5F7; font-family:Pretendard, sans-serif; color:#1E1E23; }
+  .wrap { display:flex; flex-direction:column; gap:16px; max-width: 1240px; }
+  .card { background:#fff; border:1px solid #EDEFF2; border-radius:12px; padding:20px 22px; }
+  .h  { font-size:13px; font-weight:700; letter-spacing:-0.01em; margin-bottom:4px; }
+  .sub { font-size:11px; color:#767678; margin-bottom:14px; line-height:1.5; }
+  .sub code { font-family:ui-monospace, monospace; font-size:11px; background:#F6F7F9; padding:1px 6px; border-radius:4px; }
+
+  /* Vertical hue rows: hue label + 6 steps in a horizontal strip */
+  .row { display:grid; grid-template-columns: 120px repeat(6, 1fr); gap:10px; align-items:stretch; padding:8px 0; border-top:1px solid #F0F1F4; }
+  .row:first-of-type { border-top:0; }
+  .hueLabel { display:flex; flex-direction:column; justify-content:center; gap:2px; }
+  .hueName  { font-size:13px; font-weight:700; letter-spacing:-0.01em; color:#1E1E23; }
+  .hueToken { font-size:10px; color:#9A9A9C; font-family:ui-monospace, monospace; }
+  .step { display:flex; flex-direction:column; gap:4px; }
+  .chip { height:54px; border-radius:6px; border:1px solid rgba(0,0,0,0.04); }
+  .meta { display:flex; justify-content:space-between; font-size:10px; font-family:ui-monospace, monospace; }
+  .meta .n   { color:#767678; }
+  .meta .hex { color:#1E1E23; }
+
+  /* Header row for step numbers */
+  .legend { display:grid; grid-template-columns: 120px repeat(6, 1fr); gap:10px; padding-bottom:6px; border-bottom:1px solid #EDEFF2; margin-bottom:4px; }
+  .legend .hueLabel { font-size:11px; color:#9A9A9C; font-weight:600; }
+  .legend .stepNum  { font-size:11px; color:#9A9A9C; font-weight:600; text-align:left; padding-left:2px; }
+
+  /* Usage strip */
+  .examples { display:flex; flex-wrap:wrap; gap:8px; padding-top:4px; }
+  .tag { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:-0.01em; }
+  .dot { width:7px; height:7px; border-radius:999px; }
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="h">Rainbow palette · 15 hues × 6 steps</div>
+    <div class="sub">tag · chart · category card 같은 다색 분류용 카테고리컬 팔레트. status (success/danger/info) 와는 의미가 다르므로 절대 섞어 쓰지 말 것. 토큰 형식은 <code>--color-rainbow-{hue}-{100|200|300|400|500|600}</code> · 90 토큰 전량 Figma 와 동기화 완료.</div>
+
+    <div class="legend">
+      <div class="hueLabel">hue / step</div>
+      <div class="stepNum">100</div>
+      <div class="stepNum">200</div>
+      <div class="stepNum">300</div>
+      <div class="stepNum">400</div>
+      <div class="stepNum">500</div>
+      <div class="stepNum">600</div>
+    </div>
+
+    <!-- Rows generated below; one per hue. -->
+    <div id="rows"></div>
+  </div>
+
+  <div class="card">
+    <div class="h">Usage · category tags (100 bg · 600 text)</div>
+    <div class="sub">가계부 카테고리, 태그, 차트 범례 등에서 15색을 순환 사용. 가독성·접근성을 위해 <b>bg=100, text=600</b> 조합 권장. dot 은 500 으로 살짝 채도 강조.</div>
+    <div class="examples" id="tags"></div>
+  </div>
+
+  <div class="card">
+    <div class="h">Usage · solid blocks (500)</div>
+    <div class="sub">차트 plot color · 카테고리 카드 fill 등에서 채도 가장 높은 500 단계를 메인으로 사용.</div>
+    <div class="examples" id="solids"></div>
+  </div>
+
+</div>
+
+<script>
+const HUES = [
+  ['deep-orange',  '#FFF5F1','#FFECE6','#FECEBF','#FF784D','#FF5924','#EA420D'],
+  ['orange',       '#FFF8F0','#FFEEDB','#FFD19E','#FF9C41','#FF8A00','#EC6809'],
+  ['yellow',       '#FFFCEA','#FFF8D0','#FFF097','#FFE651','#FDD400','#F2BD00'],
+  ['lemon-yellow', '#FFFFEF','#FEFFC9','#FDFF8C','#FBFF35','#FFF500','#DBD30A'],
+  ['olive',        '#F8FEED','#F0FDD4','#DDFC9A','#ADE74E','#81C80E','#68A20A'],
+  ['apple-green',  '#F4FFEE','#E1FDD3','#B0F58F','#70E85C','#1CC519','#05A502'],
+  ['forest',       '#ECFDF5','#D5FBE9','#8FF1C2','#19CF87','#00A470','#008A57'],
+  ['teal',         '#E8FFFC','#D5F8F2','#9AF3E8','#1CDBB9','#00A693','#008676'],
+  ['cyan',         '#EDFCFF','#D5F7F9','#94F1FA','#48E5EF','#00A3BA','#018293'],
+  ['light-blue',   '#EDF9FF','#D4F5FF','#87E2FF','#3EC5FF','#0097F5','#007AD3'],
+  ['indigo',       '#F1F4FF','#E6ECFF','#A7C0FF','#5A7EFF','#3461FF','#2249D2'],
+  ['deep-purple',  '#F9F7FF','#ECE7FF','#C6B7FF','#8465FF','#6C3EF0','#5833C1'],
+  ['purple',       '#FEF5FF','#F6E7F8','#F7B6FF','#F07AFF','#E14BF4','#AE39C1'],
+  ['brown',        '#FFFAF4','#FDF0E3','#FFC38B','#E28630','#BB6310','#96510F'],
+  ['saddle-brown', '#FFF8F5','#FFEFE9','#FFB498','#ED7243','#DC5D2D','#AC4C28'],
+];
+const STEPS = [100,200,300,400,500,600];
+
+const rows = document.getElementById('rows');
+HUES.forEach(h => {
+  const [name, ...hexes] = h;
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `
+    <div class="hueLabel">
+      <div class="hueName">${name}</div>
+      <div class="hueToken">--color-rainbow-${name}-*</div>
+    </div>
+    ${hexes.map((hex, i) => `
+      <div class="step">
+        <div class="chip" style="background:${hex}"></div>
+        <div class="meta"><span class="n">${STEPS[i]}</span><span class="hex">${hex}</span></div>
+      </div>
+    `).join('')}
+  `;
+  rows.appendChild(row);
+});
+
+// Sample category names — illustrative only
+const SAMPLE = ['식비','교통','쇼핑','카페','구독','여행','건강','선물','문화','경조사','주거','보험','수입','공과금','기타'];
+const tagsEl = document.getElementById('tags');
+HUES.forEach((h, i) => {
+  const [name, c100,, , , c500, c600] = h;
+  const t = document.createElement('span');
+  t.className = 'tag';
+  t.style.background = c100;
+  t.style.color = c600;
+  t.innerHTML = `<span class="dot" style="background:${c500}"></span>${SAMPLE[i] || name}`;
+  tagsEl.appendChild(t);
+});
+
+// Solid 500 row — small swatches with hue name
+const solidsEl = document.getElementById('solids');
+HUES.forEach(h => {
+  const [name,,,,, c500] = h;
+  const t = document.createElement('span');
+  t.className = 'tag';
+  t.style.background = c500;
+  t.style.color = '#fff';
+  t.style.fontWeight = '700';
+  t.style.padding = '7px 12px';
+  t.textContent = name;
+  solidsEl.appendChild(t);
+});
+</script>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; font-family:Pretendard, sans-serif; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px 24px; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .lbl { font-size:12px; color:#767678; }
+  /* Default: 1px hairline, 6px radius (matches Figma InputBox idle) */
+  .box {
+    height:44px;
+    padding:0 14px;
+    border-radius:6px;
+    border:1px solid #DCDEE0;
+    display:flex;
+    align-items:center;
+    font-size:15px;
+    color:#1E1E23;
+    background:#fff;
+    box-sizing:border-box;
+  }
+  /* Focus: 2px stroke, color #2E343A (Figma rgb(46,52,58)). Caret accent #007EFF (rgb(0,126,255)). */
+  .focused {
+    border:2px solid #2E343A;
+    padding:0 13px;
+  }
+  .filled { background:#fff; }
+  /* Error: 2px stroke, color #F73631 — SAME stroke width as focus per spec */
+  .error {
+    border:2px solid #F73631;
+    padding:0 13px;
+    color:#F73631;
+  }
+  .errmsg { font-size:13px; color:#F73631; letter-spacing:-0.02em; margin-top:4px; }
+  .placeholder { color:#AAAAAC; }
+  .disabled { background:#F6F8FA; color:#BBBBBD; border-color:#EDEFF2; }
+  .caret {
+    display:inline-block;
+    width:2px;
+    height:18px;
+    background:#007EFF;
+    border-radius:1px;
+    margin-left:1px;
+    vertical-align:middle;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .note {
+    grid-column: 1 / -1;
+    margin-top:8px;
+    padding:12px 14px;
+    background:#F6F8FA;
+    border:1px solid #EDEFF2;
+    border-radius:8px;
+    font-size:12px;
+    color:#767678;
+    line-height:1.55;
+  }
+  .note b { color:#1E1E23; font-weight:700; }
+</style></head>
+<body>
+<div class="grid">
+  <div class="field"><div class="lbl">기본 · placeholder</div><div class="box"><span class="placeholder">받는 사람 이름</span></div></div>
+  <div class="field"><div class="lbl">입력됨</div><div class="box filled">최나현</div></div>
+  <div class="field"><div class="lbl">포커스 · #2E343A · 2px</div><div class="box focused filled">최나현<span class="caret"></span></div></div>
+  <div class="field"><div class="lbl">에러 · #F73631 · 2px</div><div class="box error filled">최나혀<span class="caret" style="background:#F73631"></span></div><div class="errmsg">존재하지 않는 계정이에요.</div></div>
+  <div class="field"><div class="lbl">비활성</div><div class="box disabled">사용 불가</div></div>
+  <div class="field"><div class="lbl">금액 단위 입력</div><div class="box filled" style="justify-content:flex-end;font-weight:500;font-size:16px;letter-spacing:-0.02em">50,000<span style="font-weight:400;color:#1E1E23;margin-left:6px">원</span></div></div>
+  <div class="note">
+    포커스 stroke <b>#2E343A · 2px</b>, 에러 stroke <b>#F73631 · 2px</b> — 두 상태 모두 동일한 굵기. radius <b>6px</b>. 캐럿(파란 막대)은 <b>#007EFF</b>로 stroke와 분리된 입력 위치 표시 요소예요.
+  </div>
+</div>
+</body></html>

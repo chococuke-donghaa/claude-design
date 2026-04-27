@@ -1,0 +1,335 @@
+/* =========================================================
+   Naver Pay — DeFign Design System
+   Foundation tokens: color, type, spacing, radius
+   Source of truth: Foundation pages in 디자인시스템_테스트용.fig
+   2-tier: Primitive → Semantic. Use semantic tokens in product.
+   ========================================================= */
+
+/* ---- Pretendard (uploaded woff2 — DO NOT fall back to Inter/Roboto/system-ui) ---- */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/Pretendard-Bold.woff2") format("woff2");
+}
+
+:root {
+  /* =========================
+     PRIMITIVE — Color
+     ========================= */
+  /* gray scale */
+  --color-gray-0:    #FFFFFF;
+  --color-gray-100:  #F6F8FA;
+  --color-gray-150:  #F3F5F7;
+  --color-gray-200:  #EDEFF2;
+  --color-gray-225:  #E5E5E5;
+  --color-gray-250:  #DCDEE0;
+  --color-gray-300:  #C8CACC;
+  --color-gray-400:  #BBBBBD;
+  --color-gray-500:  #AAAAAC;
+  --color-gray-600:  #929294;
+  --color-gray-700:  #767678;
+  --color-gray-800:  #404048;
+  --color-gray-850:  #303038;
+  --color-gray-900:  #1E1E23;
+  --color-gray-1000: #000000;
+
+  /* brand — intentionally split, never merge */
+  --color-brand-npay-green:  #00DE5A; /* subsidiary Npay — primary CTA */
+  --color-brand-naver-green: #03C75A; /* parent NAVER — login / NAVER ecosystem only */
+
+  /* green (extended scale, for status/success surfaces) */
+  --color-green-200: #DEFAE4;
+  --color-green-300: #91F2AD;
+  --color-green-400: #00CD60;
+  --color-green-500: #09AB49;
+  --color-green-600: #009E3F;
+
+  /* red (status/danger) */
+  --color-red-200: #FFEAEB;
+  --color-red-300: #FFC3C3;
+  --color-red-400: #FF5853;
+  --color-red-500: #F73631;
+  --color-red-600: #E61E19;
+
+  /* blue (status/info, links) */
+  --color-blue-200: #DEEEFF;
+  --color-blue-300: #97D3FF;
+  --color-blue-400: #34AAFF;
+  --color-blue-500: #007EFF;
+  --color-blue-550: #007CD9;
+  --color-blue-600: #0066CE;
+
+  /* rainbow — categorical palette (tags · charts · category cards)
+     Source: Naver Pay DeFign — color/rainbow/{hue} · 15 hues × 6 steps (100/200/300/400/500/600) */
+  --color-rainbow-deep-orange-100:  #FFF5F1;
+  --color-rainbow-deep-orange-200:  #FFECE6;
+  --color-rainbow-deep-orange-300:  #FECEBF;
+  --color-rainbow-deep-orange-400:  #FF784D;
+  --color-rainbow-deep-orange-500:  #FF5924;
+  --color-rainbow-deep-orange-600:  #EA420D;
+
+  --color-rainbow-orange-100:       #FFF8F0;
+  --color-rainbow-orange-200:       #FFEEDB;
+  --color-rainbow-orange-300:       #FFD19E;
+  --color-rainbow-orange-400:       #FF9C41;
+  --color-rainbow-orange-500:       #FF8A00;
+  --color-rainbow-orange-600:       #EC6809;
+
+  --color-rainbow-yellow-100:       #FFFCEA;
+  --color-rainbow-yellow-200:       #FFF8D0;
+  --color-rainbow-yellow-300:       #FFF097;
+  --color-rainbow-yellow-400:       #FFE651;
+  --color-rainbow-yellow-500:       #FDD400;
+  --color-rainbow-yellow-600:       #F2BD00;
+
+  --color-rainbow-lemon-yellow-100: #FFFFEF;
+  --color-rainbow-lemon-yellow-200: #FEFFC9;
+  --color-rainbow-lemon-yellow-300: #FDFF8C;
+  --color-rainbow-lemon-yellow-400: #FBFF35;
+  --color-rainbow-lemon-yellow-500: #FFF500;
+  --color-rainbow-lemon-yellow-600: #DBD30A;
+
+  --color-rainbow-olive-100:        #F8FEED;
+  --color-rainbow-olive-200:        #F0FDD4;
+  --color-rainbow-olive-300:        #DDFC9A;
+  --color-rainbow-olive-400:        #ADE74E;
+  --color-rainbow-olive-500:        #81C80E;
+  --color-rainbow-olive-600:        #68A20A;
+
+  --color-rainbow-apple-green-100:  #F4FFEE;
+  --color-rainbow-apple-green-200:  #E1FDD3;
+  --color-rainbow-apple-green-300:  #B0F58F;
+  --color-rainbow-apple-green-400:  #70E85C;
+  --color-rainbow-apple-green-500:  #1CC519;
+  --color-rainbow-apple-green-600:  #05A502;
+
+  --color-rainbow-forest-100:       #ECFDF5;
+  --color-rainbow-forest-200:       #D5FBE9;
+  --color-rainbow-forest-300:       #8FF1C2;
+  --color-rainbow-forest-400:       #19CF87;
+  --color-rainbow-forest-500:       #00A470;
+  --color-rainbow-forest-600:       #008A57;
+
+  --color-rainbow-teal-100:         #E8FFFC;
+  --color-rainbow-teal-200:         #D5F8F2;
+  --color-rainbow-teal-300:         #9AF3E8;
+  --color-rainbow-teal-400:         #1CDBB9;
+  --color-rainbow-teal-500:         #00A693;
+  --color-rainbow-teal-600:         #008676;
+
+  --color-rainbow-cyan-100:         #EDFCFF;
+  --color-rainbow-cyan-200:         #D5F7F9;
+  --color-rainbow-cyan-300:         #94F1FA;
+  --color-rainbow-cyan-400:         #48E5EF;
+  --color-rainbow-cyan-500:         #00A3BA;
+  --color-rainbow-cyan-600:         #018293;
+
+  --color-rainbow-light-blue-100:   #EDF9FF;
+  --color-rainbow-light-blue-200:   #D4F5FF;
+  --color-rainbow-light-blue-300:   #87E2FF;
+  --color-rainbow-light-blue-400:   #3EC5FF;
+  --color-rainbow-light-blue-500:   #0097F5;
+  --color-rainbow-light-blue-600:   #007AD3;
+
+  --color-rainbow-indigo-100:       #F1F4FF;
+  --color-rainbow-indigo-200:       #E6ECFF;
+  --color-rainbow-indigo-300:       #A7C0FF;
+  --color-rainbow-indigo-400:       #5A7EFF;
+  --color-rainbow-indigo-500:       #3461FF;
+  --color-rainbow-indigo-600:       #2249D2;
+
+  --color-rainbow-deep-purple-100:  #F9F7FF;
+  --color-rainbow-deep-purple-200:  #ECE7FF;
+  --color-rainbow-deep-purple-300:  #C6B7FF;
+  --color-rainbow-deep-purple-400:  #8465FF;
+  --color-rainbow-deep-purple-500:  #6C3EF0;
+  --color-rainbow-deep-purple-600:  #5833C1;
+
+  --color-rainbow-purple-100:       #FEF5FF;
+  --color-rainbow-purple-200:       #F6E7F8;
+  --color-rainbow-purple-300:       #F7B6FF;
+  --color-rainbow-purple-400:       #F07AFF;
+  --color-rainbow-purple-500:       #E14BF4;
+  --color-rainbow-purple-600:       #AE39C1;
+
+  --color-rainbow-brown-100:        #FFFAF4;
+  --color-rainbow-brown-200:        #FDF0E3;
+  --color-rainbow-brown-300:        #FFC38B;
+  --color-rainbow-brown-400:        #E28630;
+  --color-rainbow-brown-500:        #BB6310;
+  --color-rainbow-brown-600:        #96510F;
+
+  --color-rainbow-saddle-brown-100: #FFF8F5;
+  --color-rainbow-saddle-brown-200: #FFEFE9;
+  --color-rainbow-saddle-brown-300: #FFB498;
+  --color-rainbow-saddle-brown-400: #ED7243;
+  --color-rainbow-saddle-brown-500: #DC5D2D;
+  --color-rainbow-saddle-brown-600: #AC4C28;
+
+  /* =========================
+     SEMANTIC — Color
+     (these are what product code should use)
+     ========================= */
+  /* text */
+  --color-text-primary:   #1E1E23;
+  --color-text-secondary: #767678;
+  --color-text-tertiary:  #AAAAAC;
+  --color-text-disabled:  #BBBBBD;
+  --color-text-inverse:   #FFFFFF;
+  --color-text-brand:     #09AB49; /* readable green for body text on light */
+  --color-text-danger:    #F73631;
+  --color-text-link:      #007EFF;
+
+  /* background — flat surfaces, no gradients, no shadows */
+  --color-background-default:  #FFFFFF;
+  --color-background-elevated: #F6F8FA; /* subtle gray "card" surface */
+  --color-background-subtle:   #F3F5F7;
+  --color-background-inverse:  #1E1E23;
+  --color-background-brand:    #00DE5A;
+  --color-background-dimmed:   rgba(0, 0, 0, 0.6); /* modal scrim */
+
+  /* brand (semantic) */
+  --color-brand-primary:   #00DE5A; /* → npay-green */
+  --color-brand-secondary: #03C75A; /* → naver-green */
+
+  /* status */
+  --color-status-success: #09AB49;
+  --color-status-danger:  #F73631;
+  --color-status-info:    #007EFF;
+  --color-status-warning: #FF5853;
+
+  /* border — hairline 1px, this is how surfaces separate */
+  --color-border-default: #EDEFF2;
+  --color-border-strong:  #C8CACC;
+  --color-border-brand:   #00DE5A;
+
+  /* =========================
+     PRIMITIVE — Spacing (4pt base)
+     ========================= */
+  --space-xs:  4px;
+  --space-s:   8px;
+  --space-m:   12px;
+  --space-l:   16px;
+  --space-xl:  24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+
+  /* =========================
+     PRIMITIVE — Radius (conservative)
+     ========================= */
+  --radius-button: 6px;   /* button only */
+  --radius-s:      6px;
+  --radius-m:      8px;   /* card, input */
+  --radius-l:      12px;  /* modal, large card */
+  --radius-xl:     16px;  /* large modal corners */
+  --radius-full:   999px; /* pill chip only */
+
+  /* =========================
+     TYPOGRAPHY
+     Pretendard exclusively — weights 400 / 500 / 700.
+     Korean-only UI. ~해요 conversational tone.
+     ========================= */
+  --font-family-base: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-bold:    700;
+
+  /* Semantic 7-step scale (from Foundation-Typography.jsx) */
+  /* heading/xl   32 / Bold   — exceptional moments ("송금 완료") */
+  /* heading/l    24 / Bold   — page-level titles ("내 계좌 잔액") */
+  /* heading/m    20 / Bold   — section titles ("최근 거래 내역") */
+  /* body/l       16 / Regular — primary body ("오늘 하루도 수고 많으셨어요") */
+  /* body/m       14 / Regular — secondary body ("본 거래는 Npay 결제로 이루어집니다") */
+  /* body/s       13 / Regular — tertiary body ("영수증에 자세한 내역이 포함되어 있어요") */
+  /* caption      12 / Regular — meta/timestamp ("2026.04.24 · Npay 자체결제") */
+
+  --font-size-heading-xl: 32px;
+  --font-size-heading-l:  24px;
+  --font-size-heading-m:  20px;
+  --font-size-body-l:     16px;
+  --font-size-body-m:     14px;
+  --font-size-body-s:     13px;
+  --font-size-caption:    12px;
+
+  --line-height-tight: 100%;
+  --line-height-base:  140%;
+  --line-height-loose: 150%;
+
+  /* Numerals + Korean text in Korean financial UI use slight negative tracking. */
+  --letter-spacing-tight: -0.01em;
+
+  /* =========================
+     ELEVATION (intentionally minimal)
+     This system is FLAT. No card drop-shadows.
+     Use hairline border + elevated background instead.
+     The tokens below exist only for transient overlays (toasts, tooltips).
+     ========================= */
+  --shadow-overlay: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-modal:   0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   Element defaults — semantic mapping
+   Use class names below for scoped UI; these defaults apply globally.
+   ========================= */
+html, body {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background: var(--color-background-default);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1, .text-heading-xl {
+  font-size: var(--font-size-heading-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+h2, .text-heading-l {
+  font-size: var(--font-size-heading-l);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+h3, .text-heading-m {
+  font-size: var(--font-size-heading-m);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+.text-body-l   { font-size: var(--font-size-body-l);  font-weight: 400; line-height: var(--line-height-base); }
+.text-body-m   { font-size: var(--font-size-body-m);  font-weight: 400; line-height: var(--line-height-base); }
+.text-body-s   { font-size: var(--font-size-body-s);  font-weight: 400; line-height: var(--line-height-base); }
+.text-caption  { font-size: var(--font-size-caption); font-weight: 400; line-height: var(--line-height-base); color: var(--color-text-secondary); }
+
+/* hairline divider — this is how Naver Pay separates content */
+.hairline       { border-top: 1px solid var(--color-border-default); }
+.hairline-strong { border-top: 1px solid var(--color-border-strong); }

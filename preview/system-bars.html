@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>System Bars — Status · Toolbar · Tabs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#F3F5F7; font-family: Pretendard, -apple-system, sans-serif; color:#1E1E23; }
+  .wrap { display:flex; flex-direction:column; gap:16px; max-width: 920px; }
+  .card { background:#fff; border:1px solid #EDEFF2; border-radius:12px; padding:20px; }
+  .h  { font-size:13px; font-weight:700; letter-spacing:-0.01em; margin-bottom:4px; }
+  .sub { font-size:11px; color:#767678; margin-bottom:14px; line-height:1.55; }
+  .sub code { font-family:ui-monospace, monospace; font-size:11px; background:#F6F7F9; padding:1px 6px; border-radius:4px; }
+
+  .pair { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  .demo { background:#F6F7F9; border:1px solid #EDEFF2; border-radius:8px; overflow:hidden; }
+  .demo.dark { background:#1E1E23; border-color:#1E1E23; }
+  .demoLabel { font-size:10px; color:#767678; padding:8px 12px 6px; font-family:ui-monospace, monospace; }
+  .demo.dark .demoLabel { color:#AAAAAC; }
+  .demoBar { display:block; width:100%; height:auto; }
+
+  .specs { display:grid; grid-template-columns: 80px 1fr 1fr; gap:8px 14px; font-size:11px; padding-top:10px; border-top:1px solid #EDEFF2; margin-top:12px; }
+  .specs .k  { color:#767678; }
+  .specs .v  { color:#1E1E23; font-family:ui-monospace, monospace; }
+
+  /* 5-tab demo — interactive */
+  .tabDemo { background:#fff; border:1px solid #EDEFF2; border-radius:8px; padding:0; overflow:hidden; }
+  .tabBar  { height:64px; background:#fff; border-top:1px solid #EDEFF2; display:flex; align-items:center; justify-content:space-around; padding:6px 4px; }
+  .tabBtn  { flex:1; height:100%; background:transparent; border:0; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .tabBtn img { width:50px; height:51px; display:block; pointer-events:none; }
+  .legend  { display:flex; justify-content:space-around; padding:8px 4px 12px; font-size:10px; color:#9A9A9C; font-family:ui-monospace, monospace; }
+  .legend span { flex:1; text-align:center; }
+  .activeRow { display:flex; align-items:center; gap:8px; font-size:11px; color:#767678; padding:0 0 12px; }
+  .activeRow b { color:#1E1E23; font-family:ui-monospace, monospace; font-weight:600; }
+
+  /* Floating bottom nav (BottomNavigationBar.svg) */
+  .floatWrap { padding: 0; background: linear-gradient(180deg, #F6F7F9 0%, #E9ECF0 100%); border:1px solid #EDEFF2; border-radius:8px; padding:24px 0 0; overflow:hidden; }
+  .floatWrap img { display:block; width:100%; max-width: 419px; margin: 0 auto; }
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="h">iOS status bar · 393×44</div>
+    <div class="sub">시스템 시계·셀룰러·WiFi·배터리 . 두 가지 컬러 변형 — 밝은 배경 위 <code>black</code>, 어두운 배경 위 <code>white</code>. <b>baked vector outline</b> 으로 export 되어 폰트 의존성 없음.</div>
+    <div class="pair">
+      <div class="demo">
+        <div class="demoLabel">color = black · use on light surface</div>
+        <img class="demoBar" src="../assets/IcStatusBar-black.svg" alt="iOS status bar — black"/>
+      </div>
+      <div class="demo dark">
+        <div class="demoLabel">color = white · use on dark surface</div>
+        <img class="demoBar" src="../assets/IcStatusBar-white.svg" alt="iOS status bar — white"/>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="k">Asset</div>
+      <div class="v">assets/IcStatusBar-black.svg</div>
+      <div class="v">assets/IcStatusBar-white.svg</div>
+      <div class="k">Size</div>
+      <div class="v">393 × 44 px</div>
+      <div class="v">393 × 44 px</div>
+      <div class="k">Frame</div>
+      <div class="v" style="grid-column: 2 / span 2;">iPhone 14 / 15 / 16 standard width</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h">Naver bottom toolbar · 393×84</div>
+    <div class="sub">Naver 슈퍼앱 컨텍스트 안에서 표시되는 하단 툴바 — 좌측 Naver 진입 닷, iOS home indicator 영역 포함. <b>독립 화면에서는 사용하지 않음</b>; 상위 Naver 셸 안에서 보일 때만 노출.</div>
+    <div class="demo">
+      <div class="demoLabel">assets/IcNaverToolbar.svg</div>
+      <img class="demoBar" src="../assets/IcNaverToolbar.svg" alt="Naver bottom toolbar"/>
+    </div>
+    <div class="specs">
+      <div class="k">Size</div>
+      <div class="v" style="grid-column: 2 / span 2;">393 × 84 px (50 toolbar + 34 home area)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h">Bottom nav · 5 tabs (Pay · Point · Stock · Finance · Estate)</div>
+    <div class="sub">Naver Pay 의 canonical 1차 네비게이션. 각 탭은 active/inactive 두 상태 SVG 로 export 됨 — 라벨 텍스트가 vector outline 으로 baked 되어 있어 별도 텍스트 렌더링 불필요. 탭을 눌러보세요.</div>
+
+    <div class="activeRow">active tab: <b id="activeName">pay</b></div>
+
+    <div class="tabDemo">
+      <div class="tabBar" id="tabBar">
+        <button class="tabBtn" data-tab="pay"     aria-label="Pay"><img/></button>
+        <button class="tabBtn" data-tab="point"   aria-label="Point"><img/></button>
+        <button class="tabBtn" data-tab="stock"   aria-label="Stock"><img/></button>
+        <button class="tabBtn" data-tab="finance" aria-label="Finance"><img/></button>
+        <button class="tabBtn" data-tab="estate"  aria-label="Estate"><img/></button>
+      </div>
+      <div class="legend">
+        <span>pay</span><span>point</span><span>stock</span><span>finance</span><span>estate</span>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="k">Per tab</div>
+      <div class="v" style="grid-column: 2 / span 2;">42 × 43 px native · displayed at 50 × 51</div>
+      <div class="k">Bar</div>
+      <div class="v" style="grid-column: 2 / span 2;">64 px height · hairline top border · evenly distributed</div>
+      <div class="k">Asset</div>
+      <div class="v" style="grid-column: 2 / span 2;">assets/tab/{Pay|Point|Stock|Finance|Estate}-{active|inactive}.svg</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h">Floating "back to Naver" pill · 419×92</div>
+    <div class="sub">Naver 슈퍼앱 컨텍스트 진입 시 노출되는 플로팅 카드. 16px drop shadow padding 포함이라 viewBox 가 화면보다 약간 큼. 단독 화면 (Pay 메인) 에서는 사용하지 않음.</div>
+    <div class="floatWrap">
+      <img src="../assets/IcBottomNav.svg" alt="Floating Naver bar"/>
+    </div>
+    <div class="specs">
+      <div class="k">Asset</div>
+      <div class="v" style="grid-column: 2 / span 2;">assets/IcBottomNav.svg</div>
+      <div class="k">Size</div>
+      <div class="v" style="grid-column: 2 / span 2;">419 × 92 (incl. 13px shadow padding · 393 wide visual)</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TAB_NAMES = { pay:'Pay', point:'Point', stock:'Stock', finance:'Finance', estate:'Estate' };
+let active = 'pay';
+const bar = document.getElementById('tabBar');
+const nameEl = document.getElementById('activeName');
+
+function paint() {
+  [...bar.querySelectorAll('button')].forEach(btn => {
+    const id = btn.dataset.tab;
+    const state = id === active ? 'active' : 'inactive';
+    btn.querySelector('img').src = `../assets/tab/${TAB_NAMES[id]}-${state}.svg`;
+  });
+  nameEl.textContent = active;
+}
+
+bar.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  active = btn.dataset.tab;
+  paint();
+});
+
+paint();
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>List row + hairline</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:0; background:#fff; font-family:Pretendard, sans-serif; }
+  .wrap { padding:0; }
+  .row { display:flex; align-items:center; padding:14px 16px; border-bottom:1px solid #EDEFF2; gap:12px; }
+  .row:last-child { border-bottom:0; }
+  .av { width:36px; height:36px; border-radius:50%; background:#F3F5F7; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#767678; flex-shrink:0; }
+  .body { flex:1; min-width:0; }
+  .name { font-size:14px; font-weight:500; color:#1E1E23; }
+  .meta { font-size:12px; color:#767678; margin-top:2px; }
+  .amt { font-size:15px; font-weight:700; color:#1E1E23; text-align:right; }
+  .amt.in { color:#09AB49; }
+  .amt.out { color:#1E1E23; }
+  .submeta { font-size:11px; color:#AAAAAC; margin-top:2px; text-align:right; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <div class="av">최</div>
+    <div class="body"><div class="name">최나현님께 보냄</div><div class="meta">신한 110-***-***234 · 방금</div></div>
+    <div><div class="amt out">−50,000원</div><div class="submeta">잔액 1,243,000원</div></div>
+  </div>
+  <div class="row">
+    <div class="av">스</div>
+    <div class="body"><div class="name">스타벅스 강남점</div><div class="meta">Npay 자체결제 · 어제</div></div>
+    <div><div class="amt out">−6,300원</div><div class="submeta">포인트 적립 63P</div></div>
+  </div>
+  <div class="row">
+    <div class="av" style="background:#DEFAE4;color:#09AB49">+</div>
+    <div class="body"><div class="name">충전</div><div class="meta">국민 ***-**-1234 · 3일 전</div></div>
+    <div><div class="amt in">+100,000원</div><div class="submeta">잔액 1,293,000원</div></div>
+  </div>
+</div>
+</body></html>

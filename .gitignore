@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+uploads/
+screenshots/
+*.log
+package-lock.json

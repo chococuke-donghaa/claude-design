@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Buttons — Box Stroke</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#F3F5F7; font-family:Pretendard, sans-serif; color:#1E1E23; }
+  .grid { display:flex; flex-direction:column; gap:16px; }
+  .card { background:#fff; border:1px solid #EDEFF2; border-radius:12px; padding:20px; }
+  .group-h { font-size:12px; font-weight:700; color:#1E1E23; letter-spacing:-0.01em; margin-bottom:4px; }
+  .group-sub { font-size:11px; color:#767678; margin-bottom:14px; }
+  .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:6px; background:#fff; }
+  .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:8px 0; }
+  .row + .row { border-top:1px dashed #EDEFF2; }
+  .lbl { width:124px; font-size:11px; color:#767678; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; font-family:Pretendard, "Apple SD Gothic Neo", sans-serif; font-weight:700; letter-spacing:-0.019em; background:#fff; cursor:pointer; box-sizing:border-box; }
+
+  /* Primary stroke — npay-green hairline */
+  .pri    { border:1px solid #00CD60; color:#1E1E23; }
+  .pri-d  { border:1px solid #EDEFF2; color:#BBBBBD; }
+
+  /* Secondary stroke — gray hairline (기본) */
+  .sec    { border:1px solid #DCDEE0; color:#1E1E23; }
+  .sec-d  { border:1px solid #EDEFF2; color:#BBBBBD; }
+
+  /* Sizes per Figma 02_Components */
+  .lg   { height:48px; padding:13px 16px; font-size:16px; line-height:22px; border-radius:6px; min-width:200px; }
+  .md   { height:44px; padding:11px 14px; font-size:16px; line-height:22px; border-radius:6px; min-width:160px; }
+  .sm   { height:36px; padding:8px 12px 7px; font-size:15px; line-height:21px; border-radius:6px; }
+  .tiny { height:32px; padding:6px 10px;     font-size:14px; line-height:20px; border-radius:6px; }
+
+  .note { font-size:11px; color:#767678; line-height:1.55; padding:12px 14px; background:#fff; border:1px solid #EDEFF2; border-radius:8px; }
+  .note b { color:#1E1E23; }
+  .note code { font-family:ui-monospace, monospace; font-size:11px; color:#1E1E23; background:#F6F8FA; padding:1px 6px; border-radius:4px; }
+</style></head>
+<body>
+<div class="grid">
+
+  <div class="card">
+    <div class="group-h"><span class="swatch" style="border:1.5px solid #00CD60"></span>Primary stroke · 브랜드 강조</div>
+    <div class="group-sub">border <code>#00CD60</code> npay-green 600 · text <code>#1E1E23</code></div>
+    <div class="row"><div class="lbl">Large · 48h / 16</div><button class="btn pri lg">알림 받기</button><button class="btn pri-d lg">알림 받기</button></div>
+    <div class="row"><div class="lbl">Medium · 44h / 16</div><button class="btn pri md">참여하기</button><button class="btn pri-d md">참여하기</button></div>
+    <div class="row"><div class="lbl">Small · 36h / 15</div><button class="btn pri sm">신청</button><button class="btn pri-d sm">신청</button></div>
+    <div class="row"><div class="lbl">Tiny · 32h / 14</div><button class="btn pri tiny">신청</button><button class="btn pri-d tiny">신청</button></div>
+  </div>
+
+  <div class="card">
+    <div class="group-h"><span class="swatch" style="border:1.5px solid #DCDEE0"></span>Secondary stroke · 기본</div>
+    <div class="group-sub">border <code>#DCDEE0</code> gray hairline · text <code>#1E1E23</code></div>
+    <div class="row"><div class="lbl">Large · 48h / 16</div><button class="btn sec lg">취소</button><button class="btn sec-d lg">취소</button></div>
+    <div class="row"><div class="lbl">Medium · 44h / 16</div><button class="btn sec md">이전</button><button class="btn sec-d md">이전</button></div>
+    <div class="row"><div class="lbl">Small · 36h / 15</div><button class="btn sec sm">취소</button><button class="btn sec-d sm">취소</button></div>
+    <div class="row"><div class="lbl">Tiny · 32h / 14</div><button class="btn sec tiny">취소</button><button class="btn sec-d tiny">취소</button></div>
+  </div>
+
+  <div class="note">
+    <b>4 사이즈</b> (Figma 02_Components) · <code>Large 48h · 16/22</code> <code>Medium 44h · 16/22</code> <code>Small 36h · 15/21</code> <code>Tiny 32h · 14/20</code> · radius 6 · padding 13·16 / 11·14 / 8·12 / 6·10 ·
+    <b>2 위계</b> Primary npay-green 600 · Secondary gray hairline · Disabled 공통 border <b>#EDEFF2</b> / text <b>#BBBBBD</b>.
+  </div>
+</div>
+</body></html>

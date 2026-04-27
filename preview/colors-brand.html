@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Colors — Brand</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; }
+  .row { display:flex; gap:12px; }
+  .swatch { flex:1; }
+  .chip { height:72px; border-radius:6px; }
+  .name { font-size:11px; font-weight:500; color:#1E1E23; margin-top:8px; line-height:1.2; }
+  .hex  { font-size:10px; color:#767678; margin-top:4px; }
+  .note { font-size:11px; color:#767678; margin-top:14px; line-height:1.4; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="swatch">
+      <div class="chip" style="background:#00DE5A"></div>
+      <div class="name">color/brand/primary · npay-green</div>
+      <div class="hex">#00DE5A · 결제·송금 CTA</div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#03C75A"></div>
+      <div class="name">color/brand/secondary · naver-green</div>
+      <div class="hex">#03C75A · NAVER 로그인·생태계만</div>
+    </div>
+  </div>
+  <div class="note">의도적으로 분리 운영 — 한쪽으로 통합하지 마세요. Npay 자체 CTA에는 npay-green, NAVER 모회사 컨텍스트(로그인/혜택)에서만 naver-green.</div>
+</body></html>

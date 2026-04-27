@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Voice & tone</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:#fff; font-family:Pretendard, sans-serif; }
+  .row { padding:12px 0; border-bottom:1px solid #EDEFF2; display:flex; gap:14px; align-items:flex-start; }
+  .row:last-child{border:0;}
+  .tag { width:88px; flex-shrink:0; font-size:11px; font-weight:700; padding:4px 8px; border-radius:4px; text-align:center; height:fit-content; letter-spacing:-0.02em; }
+  .default  { background:#DEFAE4; color:#09AB49; }
+  .allowed  { background:#F6F8FA; color:#1E1E23; border:1px solid #EDEFF2; }
+  .no       { background:#FFEAEB; color:#E61E19; }
+  .body { flex:1; }
+  .ko { font-size:14px; color:#1E1E23; line-height:1.55; letter-spacing:-0.01em; }
+  .why { font-size:11px; color:#767678; margin-top:4px; line-height:1.5; }
+  .section-h { font-size:11px; font-weight:700; color:#767678; letter-spacing:0.06em; text-transform:uppercase; margin:16px 0 4px; }
+  .section-h:first-child { margin-top:0; }
+</style></head>
+<body>
+
+<div class="section-h">기본 — ~해요체</div>
+<div class="row">
+  <span class="tag default">~해요</span>
+  <div class="body">
+    <div class="ko">송금이 완료됐어요. 최나현님께 50,000원을 보냈어요.</div>
+    <div class="why">대상+금액 명시, 능동·과거형, 친근한 종결 — 일반 UI 메시지의 기본형</div>
+  </div>
+</div>
+<div class="row">
+  <span class="tag default">~해요</span>
+  <div class="body">
+    <div class="ko">결제 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>
+    <div class="why">사용자 탓이 아닌 상황 설명 + 다음 행동 제안</div>
+  </div>
+</div>
+
+<div class="section-h">에러·시스템 메시지 — 격식체 허용</div>
+<div class="row">
+  <span class="tag allowed">~되었습니다</span>
+  <div class="body">
+    <div class="ko">송금이 정상적으로 처리되었습니다.</div>
+    <div class="why">에러·시스템 알림에서 격식체 사용 가능. 다만 일반 UI에서는 ~해요체 우선</div>
+  </div>
+</div>
+<div class="row">
+  <span class="tag allowed">~입니다</span>
+  <div class="body">
+    <div class="ko">잘못된 입력입니다. 다시 확인해 주세요.</div>
+    <div class="why">에러 메시지에서 사용 가능. 가능하면 다음 행동을 함께 안내</div>
+  </div>
+</div>
+
+<div class="section-h">금지</div>
+<div class="row">
+  <span class="tag no">영어차용</span>
+  <div class="body">
+    <div class="ko" style="text-decoration:line-through;color:#AAAAAC">Send · Charge · Skip</div>
+    <div class="why">→ <b style="color:#1E1E23">보내기 · 충전 · 다음에 할게요</b> 한글 표기 우선</div>
+  </div>
+</div>
+<div class="row">
+  <span class="tag no">비난조</span>
+  <div class="body">
+    <div class="ko" style="text-decoration:line-through;color:#AAAAAC">당신이 잘못 입력했습니다.</div>
+    <div class="why">사용자에게 책임 전가하는 표현은 피하기 — 시스템·상황 중심으로 서술</div>
+  </div>
+</div>
+
+<div style="margin-top:18px; padding:12px 14px; background:#F6F8FA; border:1px solid #EDEFF2; border-radius:8px; font-size:12px; color:#767678; line-height:1.6;">
+  <b style="color:#1E1E23">요약</b> · 일반 UI는 <b style="color:#1E1E23">~해요체</b>가 기본이에요. 에러·시스템 메시지에 한해
+  <b style="color:#1E1E23">~되었습니다 / ~입니다</b> 같은 격식체도 사용할 수 있어요. 단, 사용자 탓으로 들리는 표현은 피해요.
+</div>
+
+</body></html>

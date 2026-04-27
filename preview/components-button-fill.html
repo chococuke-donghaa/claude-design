@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Buttons — Box Fill</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#F3F5F7; font-family:Pretendard, sans-serif; color:#1E1E23; }
+  .grid { display:flex; flex-direction:column; gap:16px; }
+  .card { background:#fff; border:1px solid #EDEFF2; border-radius:12px; padding:20px; }
+  .group-h { font-size:12px; font-weight:700; color:#1E1E23; letter-spacing:-0.01em; margin-bottom:4px; }
+  .group-sub { font-size:11px; color:#767678; margin-bottom:14px; }
+  .swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:6px; border:1px solid rgba(0,0,0,0.06); }
+  .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:8px 0; }
+  .row + .row { border-top:1px dashed #EDEFF2; }
+  .lbl { width:124px; font-size:11px; color:#767678; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; font-family:Pretendard, "Apple SD Gothic Neo", sans-serif; font-weight:700; letter-spacing:-0.019em; border:0; cursor:pointer; box-sizing:border-box; }
+
+  /* Primary — npay-green bg, dark text */
+  .pri     { background:#00DE5A; color:#1E1E23; }
+  .pri-dis { background:#F3F5F7; color:#BBBBBD; }
+  /* Secondary — green-100 bg, dark text */
+  .sec     { background:#DEFAE4; color:#1E1E23; }
+  .sec-dis { background:#F3F5F7; color:#BBBBBD; }
+  /* Tertiary — gray-50 bg, dark text (반드시 white 표면 위) */
+  .ter     { background:#F6F8FA; color:#1E1E23; }
+  .ter-dis { background:#F3F5F7; color:#BBBBBD; }
+
+  /* Sizes per Figma 02_Components */
+  .lg   { height:48px; padding:13px 16px; font-size:16px; line-height:22px; border-radius:6px; min-width:200px; }
+  .md   { height:44px; padding:11px 14px; font-size:16px; line-height:22px; border-radius:6px; min-width:160px; }
+  .sm   { height:36px; padding:8px 12px 7px; font-size:15px; line-height:21px; border-radius:6px; }
+  .tiny { height:32px; padding:6px 10px;     font-size:14px; line-height:20px; border-radius:6px; }
+
+  .note { font-size:11px; color:#767678; line-height:1.55; padding:12px 14px; background:#fff; border:1px solid #EDEFF2; border-radius:8px; }
+  .note b { color:#1E1E23; }
+  .note code { font-family:ui-monospace, monospace; font-size:11px; color:#1E1E23; background:#F6F8FA; padding:1px 6px; border-radius:4px; }
+</style></head>
+<body>
+<div class="grid">
+
+  <div class="card">
+    <div class="group-h"><span class="swatch" style="background:#00DE5A"></span>Primary · 주요 액션 (송금 / 결제 / 확인)</div>
+    <div class="group-sub">bg <code>#00DE5A</code> npay-green · text <code>#1E1E23</code></div>
+    <div class="row"><div class="lbl">Large · 48h / 16</div><button class="btn pri lg">송금하기</button><button class="btn pri-dis lg">송금하기</button></div>
+    <div class="row"><div class="lbl">Medium · 44h / 16</div><button class="btn pri md">결제하기</button><button class="btn pri-dis md">결제하기</button></div>
+    <div class="row"><div class="lbl">Small · 36h / 15</div><button class="btn pri sm">확인</button><button class="btn pri-dis sm">확인</button></div>
+    <div class="row"><div class="lbl">Tiny · 32h / 14</div><button class="btn pri tiny">신청</button><button class="btn pri-dis tiny">신청</button></div>
+  </div>
+
+  <div class="card">
+    <div class="group-h"><span class="swatch" style="background:#DEFAE4"></span>Secondary · 보조 액션 (취소 / 이전 / 대안)</div>
+    <div class="group-sub">bg <code>#DEFAE4</code> green-100 · text <code>#1E1E23</code></div>
+    <div class="row"><div class="lbl">Large · 48h / 16</div><button class="btn sec lg">취소</button><button class="btn sec-dis lg">취소</button></div>
+    <div class="row"><div class="lbl">Medium · 44h / 16</div><button class="btn sec md">이전</button><button class="btn sec-dis md">이전</button></div>
+    <div class="row"><div class="lbl">Small · 36h / 15</div><button class="btn sec sm">취소</button><button class="btn sec-dis sm">취소</button></div>
+    <div class="row"><div class="lbl">Tiny · 32h / 14</div><button class="btn sec tiny">취소</button><button class="btn sec-dis tiny">취소</button></div>
+  </div>
+
+  <div class="card">
+    <div class="group-h"><span class="swatch" style="background:#F6F8FA"></span>Tertiary · 보조 정보 액션 (더보기 / 필터 / 부가)</div>
+    <div class="group-sub">bg <code>#F6F8FA</code> gray-50 · text <code>#1E1E23</code> · 흰색 표면 위에서만 사용</div>
+    <div class="row"><div class="lbl">Large · 48h / 16</div><button class="btn ter lg">더보기</button><button class="btn ter-dis lg">더보기</button></div>
+    <div class="row"><div class="lbl">Medium · 44h / 16</div><button class="btn ter md">필터</button><button class="btn ter-dis md">필터</button></div>
+    <div class="row"><div class="lbl">Small · 36h / 15</div><button class="btn ter sm">필터</button><button class="btn ter-dis sm">필터</button></div>
+    <div class="row"><div class="lbl">Tiny · 32h / 14</div><button class="btn ter tiny">선택</button><button class="btn ter-dis tiny">선택</button></div>
+  </div>
+
+  <div class="note">
+    <b>4 사이즈</b> (Figma 02_Components) · <code>Large 48h · 16/22</code> <code>Medium 44h · 16/22</code> <code>Small 36h · 15/21</code> <code>Tiny 32h · 14/20</code> · radius 6 · padding 13·16 / 11·14 / 8·12 / 6·10 ·
+    <b>3 위계</b> Primary npay-green · Secondary green-100 · Tertiary gray-50 · 텍스트는 모두 <b>#1E1E23</b>. Disabled 공통 <b>#F3F5F7 / #BBBBBD</b>.
+  </div>
+</div>
+</body></html>
